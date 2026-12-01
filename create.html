@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MT Video | أنشئ قناتك</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background: #0a0a0f; color: #fff; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 15px 40px; background: rgba(10,10,15,0.95);
+      backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid #1a1a2e; flex-wrap: wrap; gap: 10px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo-img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+    .logo-text { font-size: 22px; font-weight: bold; }
+    .logo-text span {
+      background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .navbar nav a {
+      color: #ccc; margin: 0 12px; transition: 0.3s; cursor: pointer;
+      padding: 5px 0; border-bottom: 2px solid transparent;
+    }
+    .navbar nav a:hover, .navbar nav a.active {
+      color: #8b5cf6; border-bottom: 2px solid #8b5cf6;
+    }
+    .search-box { display: flex; gap: 5px; }
+    .search-box input {
+      padding: 8px 15px; border-radius: 20px; border: 1px solid #333;
+      background: #1a1a2e; color: #fff; outline: none;
+    }
+    .search-box button {
+      padding: 8px 12px; border-radius: 50%; border: none;
+      background: #8b5cf6; cursor: pointer; color: #fff;
+    }
+    .inner-page { padding: 60px 40px; text-align: center; min-height: calc(100vh - 200px); }
+    .inner-page h2 { margin-bottom: 20px; font-size: 32px; }
+    .inner-page p { color: #aaa; margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    #createForm {
+      max-width: 500px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 15px;
+    }
+    #createForm input {
+      padding: 12px 15px; border-radius: 8px; border: 1px solid #333;
+      background: #1a1a2e; color: #fff; outline: none;
+    }
+    .country-select { position: relative; }
+    .country-btn {
+      width: 100%; padding: 12px 15px; border-radius: 8px;
+      border: 1px solid #333; background: #1a1a2e; color: #fff;
+      cursor: pointer; display: flex; align-items: center; gap: 10px;
+      font-size: 16px; text-align: right;
+    }
+    .country-btn:hover { border-color: #8b5cf6; }
+    .country-btn .flag { width: 30px; height: 20px; object-fit: cover; border-radius: 3px; }
+    .country-list {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: #1a1a2e; border: 1px solid #333; border-radius: 8px;
+      margin-top: 5px; max-height: 300px; overflow-y: auto; z-index: 50;
+    }
+    .country-list.open { display: block; }
+    .country-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 15px; cursor: pointer; transition: 0.2s;
+      border-bottom: 1px solid #2a2a4e;
+    }
+    .country-item:last-child { border-bottom: none; }
+    .country-item:hover { background: #2a2a4e; }
+    .country-item .flag { width: 30px; height: 20px; object-fit: cover; border-radius: 3px; }
+    .country-item .name { font-size: 15px; }
+    .btn-primary {
+      display: inline-block; padding: 12px 30px;
+      background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+      color: #fff; border-radius: 30px; font-weight: bold;
+      transition: 0.3s; border: none; cursor: pointer; font-size: 16px;
+    }
+    .btn-primary:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(139,92,246,0.5); }
+    footer { text-align: center; padding: 25px; background: #05050a; color: #666; font-size: 14px; }
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; padding: 15px; }
+      .inner-page { padding: 30px 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo" onclick="location.href='index.html'">
+      <img src="https://i.postimg.cc/7ZWyTTJs/file-000000007e34820e99650aeb8bc84127.png" alt="MT Video" class="logo-img">
+      <div class="logo-text">MT<span>Video</span></div>
+    </div>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="create.html" class="active">أنشئ قناتك</a>
+      <a href="earnings.html">الأرباح</a>
+      <a href="about.html">عن المنصة</a>
+    </nav>
+    <div class="search-box">
+      <input type="text" placeholder="ابحث عن فيديو...">
+      <button>🔍</button>
+    </div>
+  </header>
+
+  <section class="inner-page">
+    <h2>أنشئ قناتك الآن</h2>
+    <p>مجاناً 100% — ابدأ بنشر محتواك واربح من مشاهداتك.</p>
+
+    <form id="createForm">
+      <input type="text" placeholder="اسم القناة" required>
+      <input type="email" placeholder="البريد الإلكتروني" required>
+
+      <div class="country-select">
+        <button type="button" class="country-btn" onclick="toggleCountryList()">
+          <img id="selectedFlag" class="flag" src="" alt="" style="display:none;">
+          <span id="selectedCountry">اختر دولتك</span>
+          <span style="margin-right:auto;">▼</span>
+        </button>
+        <div class="country-list" id="countryList">
+          <div class="country-item" onclick="selectCountry('الجزائر', 'https://i.postimg.cc/cgTGPKbd/Flag-of-Algeria-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/cgTGPKbd/Flag-of-Algeria-svg.png" alt="">
+            <span class="name">الجزائر</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('البحرين', 'https://i.postimg.cc/r0g27dPc/Flag-of-Bahrain-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/r0g27dPc/Flag-of-Bahrain-svg.png" alt="">
+            <span class="name">البحرين</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('جيبوتي', 'https://i.postimg.cc/xJgVBkFF/Flag-of-Djibouti-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/xJgVBkFF/Flag-of-Djibouti-svg.png" alt="">
+            <span class="name">جيبوتي</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('مصر', 'https://i.postimg.cc/QKtZDXRR/Flag-of-Egypt-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/QKtZDXRR/Flag-of-Egypt-svg.png" alt="">
+            <span class="name">مصر</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('العراق', 'https://i.postimg.cc/62zxF71P/Flag-of-Iraq-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/62zxF71P/Flag-of-Iraq-svg.png" alt="">
+            <span class="name">العراق</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('الأردن', 'https://i.postimg.cc/k6wPLVhw/Flag-of-Jordan-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/k6wPLVhw/Flag-of-Jordan-svg.png" alt="">
+            <span class="name">الأردن</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('الكويت', 'https://i.postimg.cc/WFScxDHc/Flag-of-Kuwait-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/WFScxDHc/Flag-of-Kuwait-svg.png" alt="">
+            <span class="name">الكويت</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('لبنان', 'https://i.postimg.cc/qhQHWt5J/Flag-of-Lebanon-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/qhQHWt5J/Flag-of-Lebanon-svg.png" alt="">
+            <span class="name">لبنان</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('ليبيا', 'https://i.postimg.cc/R6Gx23bd/Flag-of-Libya-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/R6Gx23bd/Flag-of-Libya-svg.png" alt="">
+            <span class="name">ليبيا</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('موريتانيا', 'https://i.postimg.cc/ft5Q13rW/Flag-of-Mauritania-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/ft5Q13rW/Flag-of-Mauritania-svg.png" alt="">
+            <span class="name">موريتانيا</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('المغرب', 'https://i.postimg.cc/bDLf4GFW/Flag-of-Morocco-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/bDLf4GFW/Flag-of-Morocco-svg.png" alt="">
+            <span class="name">المغرب</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('عمان', 'https://i.postimg.cc/ft5Q13gF/Flag-of-Oman-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/ft5Q13gF/Flag-of-Oman-svg.png" alt="">
+            <span class="name">عمان</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('فلسطين', 'https://i.postimg.cc/hzMRNJ3C/Flag-of-Palestine-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/hzMRNJ3C/Flag-of-Palestine-svg.png" alt="">
+            <span class="name">فلسطين</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('قطر', 'https://i.postimg.cc/tZDG81mK/Flag-of-Qatar-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/tZDG81mK/Flag-of-Qatar-svg.png" alt="">
+            <span class="name">قطر</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('السعودية', 'https://i.postimg.cc/BLNfR8V4/Flag-of-Saudi-Arabia-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/BLNfR8V4/Flag-of-Saudi-Arabia-svg.png" alt="">
+            <span class="name">السعودية</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('الصومال', 'https://i.postimg.cc/R6Gx23D5/Flag-of-Somalia-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/R6Gx23D5/Flag-of-Somalia-svg.png" alt="">
+            <span class="name">الصومال</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('السودان', 'https://i.postimg.cc/N9bvZyzg/Flag-of-Sudan-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/N9bvZyzg/Flag-of-Sudan-svg.png" alt="">
+            <span class="name">السودان</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('سوريا', 'https://i.postimg.cc/KkQhCKsq/Flag-of-Syria-(2025-)-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/KkQhCKsq/Flag-of-Syria-(2025-)-svg.png" alt="">
+            <span class="name">سوريا</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('جزر القمر', 'https://i.postimg.cc/Q9SZvBnf/Flag-of-the-Comoros-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/Q9SZvBnf/Flag-of-the-Comoros-svg.png" alt="">
+            <span class="name">جزر القمر</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('الإمارات', 'https://i.postimg.cc/62zxF71b/Flag-of-the-United-Arab-Emirates-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/62zxF71b/Flag-of-the-United-Arab-Emirates-svg.png" alt="">
+            <span class="name">الإمارات</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('تونس', 'https://i.postimg.cc/JDKCSydS/Flag-of-Tunisia-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/JDKCSydS/Flag-of-Tunisia-svg.png" alt="">
+            <span class="name">تونس</span>
+          </div>
+          <div class="country-item" onclick="selectCountry('اليمن', 'https://i.postimg.cc/vgXwC1S3/Flag-of-Yemen-svg.png')">
+            <img class="flag" src="https://i.postimg.cc/vgXwC1S3/Flag-of-Yemen-svg.png" alt="">
+            <span class="name">اليمن</span>
+          </div>
+        </div>
+      </div>
+
+      <input type="hidden" id="countryInput" required>
+      <button type="submit" class="btn-primary">إنشاء القناة</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2027 MT Video — جميع الحقوق محفوظة | صنع في حلب، سوريا 🇸🇾</p>
+  </footer>
+
+  <script>
+    function toggleCountryList() {
+      document.getElementById('countryList').classList.toggle('open');
+    }
+
+    function selectCountry(name, flagUrl) {
+      document.getElementById('selectedCountry').textContent = name;
+      const flagImg = document.getElementById('selectedFlag');
+      flagImg.src = flagUrl;
+      flagImg.style.display = 'inline-block';
+      document.getElementById('countryInput').value = name;
+      document.getElementById('countryList').classList.remove('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      const select = document.querySelector('.country-select');
+      if (select && !select.contains(e.target)) {
+        document.getElementById('countryList').classList.remove('open');
+      }
+    });
+
+    document.getElementById('createForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const country = document.getElementById('countryInput').value;
+      if (!country) {
+        alert('⚠️ الرجاء اختيار دولتك أولاً');
+        return;
+      }
+      alert(`🎉 تم إنشاء قناتك بنجاح!\nالدولة: ${country}`);
+      e.target.reset();
+      document.getElementById('selectedCountry').textContent = 'اختر دولتك';
+      document.getElementById('selectedFlag').style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>

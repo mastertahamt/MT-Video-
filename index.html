@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MT Video | الرئيسية</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background: #0a0a0f; color: #fff; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 15px 40px; background: rgba(10,10,15,0.95);
+      backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid #1a1a2e; flex-wrap: wrap; gap: 10px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo-img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+    .logo-text { font-size: 22px; font-weight: bold; }
+    .logo-text span {
+      background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .navbar nav a {
+      color: #ccc; margin: 0 12px; transition: 0.3s; cursor: pointer;
+      padding: 5px 0; border-bottom: 2px solid transparent;
+    }
+    .navbar nav a:hover, .navbar nav a.active {
+      color: #8b5cf6; border-bottom: 2px solid #8b5cf6;
+    }
+    .search-box { display: flex; gap: 5px; }
+    .search-box input {
+      padding: 8px 15px; border-radius: 20px; border: 1px solid #333;
+      background: #1a1a2e; color: #fff; outline: none;
+    }
+    .search-box button {
+      padding: 8px 12px; border-radius: 50%; border: none;
+      background: #8b5cf6; cursor: pointer; color: #fff;
+    }
+    .hero {
+      text-align: center; padding: 80px 20px;
+      background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0f 100%);
+    }
+    .hero h1 { font-size: 48px; margin-bottom: 20px; }
+    .hero h1 span {
+      background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: #aaa; margin-bottom: 30px; font-size: 18px; }
+    .btn-primary {
+      display: inline-block; padding: 12px 30px;
+      background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+      color: #fff; border-radius: 30px; font-weight: bold;
+      transition: 0.3s; border: none; cursor: pointer; font-size: 16px;
+    }
+    .btn-primary:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(139,92,246,0.5); }
+    .videos-section { padding: 40px; }
+    .videos-section h2 { margin-bottom: 20px; border-right: 4px solid #8b5cf6; padding-right: 10px; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .video-card {
+      background: #1a1a2e; border-radius: 12px; overflow: hidden;
+      cursor: pointer; transition: 0.3s;
+    }
+    .video-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(139,92,246,0.3); }
+    .video-card .thumb {
+      width: 100%; height: 160px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #1a1a2e, #2a2a4e); font-size: 40px;
+    }
+    .video-card .info { padding: 15px; }
+    .video-card .info h3 { font-size: 16px; margin-bottom: 5px; }
+    .video-card .info p { font-size: 13px; color: #888; }
+    footer { text-align: center; padding: 25px; background: #05050a; color: #666; font-size: 14px; }
+    .modal {
+      display: none; position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%; background: rgba(0,0,0,0.9);
+      z-index: 200; justify-content: center; align-items: center; padding: 20px;
+    }
+    .modal-content { width: 80%; max-width: 900px; position: relative; text-align: center; }
+    .modal-content video { width: 100%; border-radius: 12px; }
+    .close { position: absolute; top: -40px; left: 0; font-size: 35px; color: #fff; cursor: pointer; }
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; padding: 15px; }
+      .hero h1 { font-size: 30px; }
+      .videos-section { padding: 30px 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo" onclick="location.href='index.html'">
+      <img src="https://i.postimg.cc/7ZWyTTJs/file-000000007e34820e99650aeb8bc84127.png" alt="MT Video" class="logo-img">
+      <div class="logo-text">MT<span>Video</span></div>
+    </div>
+    <nav>
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="create.html">أنشئ قناتك</a>
+      <a href="earnings.html">الأرباح</a>
+      <a href="about.html">عن المنصة</a>
+    </nav>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن فيديو...">
+      <button onclick="searchVideo()">🔍</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>منصة <span>MT Video</span> العربية</h1>
+    <p>شاهد، شارك، واربح. منصة تدعم 22 دولة عربية.</p>
+    <a href="create.html" class="btn-primary">أنشئ قناتك مجاناً</a>
+  </section>
+
+  <section class="videos-section">
+    <h2>أحدث الفيديوهات</h2>
+    <div class="video-grid" id="videoGrid"></div>
+  </section>
+
+  <footer>
+    <p>© 2027 MT Video — جميع الحقوق محفوظة | صنع في حلب، سوريا 🇸🇾</p>
+  </footer>
+
+  <div class="modal" id="videoModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <video id="videoPlayer" controls></video>
+    </div>
+  </div>
+
+  <script>
+    const videos = [
+      { id: 1, title: "مرحبا بكم في MT Video", author: "طه زيات", thumb: "🎬", src: "videos/welcome.mp4" },
+      { id: 2, title: "حلب: مدينة التاريخ", author: "MT Video", thumb: "🏛️", src: "videos/aleppo.mp4" },
+      { id: 3, title: "كيف تبدأ قناتك", author: "طه زيات", thumb: "🚀", src: "videos/start.mp4" },
+      { id: 4, title: "أرباح MT Video", author: "MT Video", thumb: "💰", src: "videos/earnings.mp4" }
+    ];
+
+    function renderVideos(list) {
+      const grid = document.getElementById('videoGrid');
+      grid.innerHTML = '';
+      if (list.length === 0) {
+        grid.innerHTML = '<p style="color:#888">لا توجد نتائج</p>';
+        return;
+      }
+      list.forEach(v => {
+        const card = document.createElement('div');
+        card.className = 'video-card';
+        card.innerHTML = `
+          <div class="thumb">${v.thumb}</div>
+          <div class="info">
+            <h3>${v.title}</h3>
+            <p>${v.author}</p>
+          </div>`;
+        card.onclick = () => openModal(v.src);
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(src) {
+      const modal = document.getElementById('videoModal');
+      const player = document.getElementById('videoPlayer');
+      player.src = src;
+      modal.style.display = 'flex';
+      player.play().catch(() => {});
+    }
+
+    function closeModal() {
+      const player = document.getElementById('videoPlayer');
+      player.pause();
+      player.src = '';
+      document.getElementById('videoModal').style.display = 'none';
+    }
+
+    function searchVideo() {
+      const q = document.getElementById('searchInput').value.trim();
+      if (!q) { renderVideos(videos); return; }
+      renderVideos(videos.filter(v => v.title.includes(q) || v.author.includes(q)));
+    }
+
+    renderVideos(videos);
+  </script>
+
+</body>
+</html>
